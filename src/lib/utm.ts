@@ -9,6 +9,8 @@
  * UTM params captured: utm_source, utm_medium, utm_campaign, utm_term, utm_content
  */
 
+import { fbq } from "@/components/MetaPixel";
+
 const UTM_KEYS = [
   "utm_source",
   "utm_medium",
@@ -101,5 +103,11 @@ export function trackDownloadClick(store: "google_play" | "app_store") {
     event: "download_click",
     store: store,
     ...params,
+  });
+
+  // Meta Pixel conversion event
+  fbq("track", "Lead", {
+    content_name: store === "app_store" ? "App Store" : "Google Play",
+    content_category: "app_download",
   });
 }

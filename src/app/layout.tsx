@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
+import MetaPixel from "@/components/MetaPixel";
 
 // Replace with your actual GTM container ID once you create one at tagmanager.google.com
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "";
@@ -131,6 +132,9 @@ export default function RootLayout({
             />
           </noscript>
         )}
+
+        {/* Meta Pixel */}
+        <MetaPixel />
 
         {children}
       </body>
