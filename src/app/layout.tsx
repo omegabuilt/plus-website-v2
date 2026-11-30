@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import MetaPixel from "@/components/MetaPixel";
 
 const GA_ID = "G-S8V3CFQSJZ";
 
@@ -103,6 +104,7 @@ export default function RootLayout({
       </head>
       <body className="font-montserrat text-gray-800 bg-white">
         <GoogleAnalytics gaId={GA_ID} />
+        <MetaPixel />
         {children}
       </body>
     </html>

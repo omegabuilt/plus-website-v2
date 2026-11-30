@@ -1,7 +1,7 @@
 import { fetchTermsData } from "@/lib/api";
 
 export default async function TermsPage() {
-  
+
   const { terms } = await fetchTermsData();
 
   return (
